@@ -1,0 +1,37 @@
+{% extends 'livros/base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <h2 class="mb-4">Adicionar Novo Livro</h2>
+        <form method="post" class="p-4 border rounded shadow-sm">
+            {% csrf_token %}
+            
+            <div class="mb-3">
+                <label for="id_titulo" class="form-label">Título</label>
+                {{ form.titulo }}
+            </div>
+            
+            <div class="mb-3">
+                <label for="id_autor" class="form-label">Autor</label>
+                {{ form.autor }}
+            </div>
+
+            <div class="mb-3">
+                <label for="id_ano_publicacao" class="form-label">Ano de Publicação</label>
+                {{ form.ano_publicacao }}
+            </div>
+
+            <div class="form-check mb-3">
+                {{ form.disponivel }}
+                <label class="form-check-label" for="id_disponivel">
+                    Disponível
+                </label>
+            </div>
+            
+            <button type="submit" class="btn btn-primary">Salvar</button>
+            <a href="{% url 'lista_livros' %}" class="btn btn-secondary">Cancelar</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

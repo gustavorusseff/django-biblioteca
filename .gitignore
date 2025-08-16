@@ -1,0 +1,14 @@
+# Pasta do ambiente virtual
+venv/
+
+# Arquivos do Django
+__pycache__/
+*.pyc
+*.sqlite3
+
+# Arquivos do ambiente de desenvolvimento
+.env
+.vscode/
+
+# Logs
+*.log
